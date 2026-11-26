@@ -198,6 +198,15 @@ class Camera(abc.ABC):
     def close(self) -> None:
         """Closes any locks that the program might have on hardware"""
 
+    def _start_thread(self) -> None:
+        """Start the capture thread, if this backend has one.
+
+        ``Robot.wait_start()`` calls this on every camera because a backend may
+        defer capture until the start signal.  The C++ sidecar owns its own
+        capture loop and has no Python thread, so the default is a no-op.
+        """
+        return
+
     def _update_camera_params(self, focal_lengths):
         """Calculates and sets `self.params` to the correct `fx, fy, cx, cy`
         fx: focal_length_x
